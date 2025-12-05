@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Личный кабинет — ТехноДом</title>
+		<link rel="stylesheet" href="/mian.css" />
+		<link rel="stylesheet" href="/components/header/header.css" />
+		<link rel="stylesheet" href="/components/header/modal.css" />
+		<link rel="stylesheet" href="/pages/profile/profile.css" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+	</head>
+	<body>
+		<div id="header-placeholder"></div>
+
+		<main class="profile-page">
+			<div class="container">
+				<h1><i class="fas fa-user-circle"></i> Личный кабинет</h1>
+
+				<div class="profile-section">
+					<div class="profile-card">
+						<div class="profile-info">
+							<h2 id="user-email">—</h2>
+							<p class="user-role" id="user-role">—</p>
+							<p class="user-id">ID: <span id="user-id">—</span></p>
+						</div>
+						<div class="profile-actions">
+							<a href="/pages/orders/" class="btn primary"> <i class="fas fa-shopping-bag"></i> Мои заказы </a>
+							<a href="/pages/profile/settings.html" class="btn secondary"> <i class="fas fa-cog"></i> Настройки </a>
+							<button class="btn danger" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+						</div>
+					</div>
+				</div>
+
+				<div class="profile-section">
+					<h2>Недавняя активность</h2>
+					<div class="activity-card">
+						<ul class="activity-list">
+							<li><i class="fas fa-sign-in-alt"></i> Вход в аккаунт</li>
+							<li><i class="fas fa-search"></i> Просмотр каталога «Кухонная техника»</li>
+							<li><i class="fas fa-heart"></i> Добавлен товар в избранное</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</main>
+
+		<script src="/components/header/header.js"></script>
+		<script>
+			function logout() {
+				localStorage.removeItem("user");
+				alert("Вы вышли из аккаунта");
+				window.location.href = "/";
+			}
+
+			document.addEventListener("DOMContentLoaded", () => {
+				const user = JSON.parse(localStorage.getItem("user"));
+				if (!user) {
+					window.location.href = "/pages/auth/login.html";
+					return;
+				}
+
+				document.getElementById("user-email").textContent = user.email;
+				document.getElementById("user-role").textContent = user.role === "admin" ? "Администратор" : "Пользователь";
+				document.getElementById("user-id").textContent = user.id;
+			});
+		</script>
+	</body>
+</html>

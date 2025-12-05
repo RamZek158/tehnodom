@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Чистота и уют</title>
+		<link rel="stylesheet" href="/main.css" />
+		<link rel="stylesheet" href="/components/modal/modal.css" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+		<link rel="stylesheet" href="/components/header/header.css" />
+		<link rel="stylesheet" href="catalog.css" />
+	</head>
+	<body>
+		<div id="header-placeholder"></div>
+
+		<section class="catalog-header">
+			<h1>Чистота и уют</h1>
+			<p>Выберите категорию для перехода к товарам</p>
+		</section>
+
+		<section class="section">
+			<div class="container">
+				<div class="card-grid">
+					<a href="/pages/bathroom/Washing-Machines/product.html" class="card">
+						<img src="/img/icons/washer.svg" class="category-icon" />
+						<div class="card-content"><h3>Стиральные машины</h3></div>
+					</a>
+
+					<a href="/pages/bathroom/Dryers/product.html" class="card">
+						<img src="/img/icons/dryer.svg" class="category-icon" />
+						<div class="card-content"><h3>Сушильные машины</h3></div>
+					</a>
+
+					<a href="/pages/bathroom/Vacuum-Cleaners/product.html" class="card">
+						<img src="/img/icons/vacuum.svg" class="category-icon" />
+						<div class="card-content"><h3>Пылесосы</h3></div>
+					</a>
+
+					<a href="/pages/bathroom/Irons/product.html" class="card">
+						<img src="/img/icons/iron.svg" class="category-icon" />
+						<div class="card-content"><h3>Утюги</h3></div>
+					</a>
+
+					<a href="/pages/bathroom/Steam-Cleaners/product.html" class="card">
+						<img src="/img/icons/steam.svg" class="category-icon" />
+						<div class="card-content"><h3>Пароочистители</h3></div>
+					</a>
+				</div>
+			</div>
+		</section>
+		<div id="login-modal-placeholder"></div>
+		<div id="register-modal-placeholder"></div>
+		<!-- Подключаем скрипт для работы с избранным (добавление/удаление) -->
+		<script type="module" src="/js/main.js" defer></script>
+	</body>
+</html>

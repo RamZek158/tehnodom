@@ -1,0 +1,12 @@
+<div id="register-modal" class="auth-modal">
+	<div class="auth-modal-content">
+		<span class="close-btn" onclick="closeAuthModal('register-modal')">&times;</span>
+		<h3>Регистрация</h3>
+		<input type="email" id="register-email" placeholder="Email" required />
+		<input type="password" id="register-password" placeholder="Пароль" required />
+		<input type="password" id="register-confirm-password" placeholder="Повторите пароль" required />
+		<button onclick="handleRegister()">Зарегистрироваться</button>
+		<p class="switch-form">Уже есть аккаунт? <a href="#" onclick="showAuthModal('login-modal'); return false;">Войти</a></p>
+		<div id="register-status"></div>
+	</div>
+</div>

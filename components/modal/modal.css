@@ -1,0 +1,178 @@
+.product-modal-content {
+	max-width: 900px;
+	width: 90%;
+	max-height: 90vh;
+	overflow-y: auto;
+}
+
+.product-modal-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 30px;
+	align-items: start;
+}
+
+.product-modal-image img {
+	width: 100%;
+	border-radius: 12px;
+	object-fit: cover;
+}
+
+.price.big {
+	font-size: 2em;
+	font-weight: bold;
+	color: #e74c3c;
+}
+
+.modal-description {
+	margin: 20px 0;
+	line-height: 1.6;
+	color: #333;
+}
+
+.modal-specs ul {
+	list-style: none;
+	padding: 0;
+}
+
+.modal-specs li {
+	padding: 8px 0;
+	border-bottom: 1px solid #eee;
+}
+
+.modal-specs li strong {
+	color: #333;
+}
+
+@media (max-width: 768px) {
+	.product-modal-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+.catalog-modal {
+	position: fixed;
+	top: 70px;
+	left: 0;
+	right: 0;
+	background: white;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+	z-index: 999;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(-10px);
+	transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+	padding: 2rem 0;
+}
+
+.catalog-modal.active {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+}
+
+.catalog-modal-content {
+	display: flex;
+	gap: 3rem;
+	width: 90%;
+	max-width: 1400px;
+	margin: 0 auto;
+}
+
+.catalog-columns {
+	flex: 1;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+	gap: 2rem;
+}
+
+.catalog-column h4 {
+	font-size: 1.15rem;
+	color: #0066cc;
+	margin-bottom: 1rem;
+	font-weight: 600;
+}
+
+.catalog-column ul {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.catalog-column li {
+	margin-bottom: 0.6rem;
+}
+
+.catalog-column a {
+	text-decoration: none;
+	color: #444;
+	font-size: 0.95rem;
+	transition: color 0.2s ease;
+}
+
+.catalog-column a:hover {
+	color: #0066cc;
+}
+
+.catalog-banner {
+	width: 250px;
+	flex-shrink: 0;
+	display: none;
+}
+
+.catalog-banner img {
+	width: 100%;
+	border-radius: 8px;
+}
+
+.catalog-btn {
+	background-color: #f8f9fa;
+	color: #0066cc;
+	border: 1px solid #ddd;
+	padding: 0.6rem 1.2rem;
+	border-radius: 6px;
+	font-weight: 600;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	transition: all 0.2s ease;
+}
+
+.catalog-btn:hover {
+	background-color: #eef5ff;
+	border-color: #0066cc;
+}
+
+/* Анимация стрелки каталога */
+.catalog-arrow {
+	transition: transform 0.25s ease;
+}
+
+.catalog-btn.active .catalog-arrow,
+.catalog-modal.active + .header .catalog-btn .catalog-arrow {
+	transform: rotate(-180deg);
+}
+
+body.catalog-open {
+	overflow: hidden;
+}
+
+/* Адаптивность модалки */
+@media (min-width: 1200px) {
+	.catalog-banner {
+		display: block;
+	}
+}
+
+@media (max-width: 992px) {
+	.catalog-modal-content {
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+
+	.catalog-modal {
+		top: 60px;
+		padding: 1.5rem 0;
+	}
+}

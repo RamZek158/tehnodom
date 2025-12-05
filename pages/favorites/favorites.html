@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Избранное</title>
+
+		<!-- Стили от корня — всё ок -->
+		<link rel="stylesheet" href="/main.css" />
+		<link rel="stylesheet" href="/components/modal/modal.css" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+		<link rel="stylesheet" href="/components/header/header.css" />
+		<link rel="stylesheet" href="/pages/favorites/favorites.css" />
+		<script src="/pages/favorites/favorites.js" defer></script>
+		<!-- КЛЮЧЕВОЙ МОМЕНТ: подключаем header.js ОТ КОРНЯ сайта -->
+	</head>
+	<body>
+		<!-- Хедер подгрузится сюда автоматически -->
+		<div id="header-placeholder"></div>
+		<div id="modal-placeholder"></div>
+		<!-- Основной контент страницы Избранное -->
+		<main class="favorites-container">
+			<h1>Избранное</h1>
+
+			<!-- Список избранных товаров -->
+			<div class="favorites-grid" id="favorites-list">
+				<!-- Пример пустого состояния -->
+				<div class="empty-favorites">
+					<i class="fas fa-heart-broken"></i>
+					<p>Вы ещё ничего не добавили в избранное</p>
+					<a href="/" class="btn-primary">Перейти в каталог</a>
+				</div>
+			</div>
+		</main>
+		<div id="login-modal-placeholder"></div>
+		<div id="register-modal-placeholder"></div>
+		<!-- Подключаем скрипт для работы с избранным (добавление/удаление) -->
+		<script type="module" src="/js/main.js" defer></script>
+	</body>
+</html>

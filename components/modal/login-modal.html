@@ -1,0 +1,12 @@
+<!-- components/header/login-modal.html -->
+<div id="login-modal" class="auth-modal">
+	<div class="auth-modal-content">
+		<span class="close-btn" onclick="closeAuthModal('login-modal')">&times;</span>
+		<h3>Вход в аккаунт</h3>
+		<input type="email" id="login-email" placeholder="Email" required />
+		<input type="password" id="login-password" placeholder="Пароль" required />
+		<button onclick="handleLogin()">Войти</button>
+		<p class="switch-form">Нет аккаунта? <a href="#" onclick="showAuthModal('register-modal'); return false;">Зарегистрироваться</a></p>
+		<div id="login-status"></div>
+	</div>
+</div>

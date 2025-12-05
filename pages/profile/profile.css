@@ -1,0 +1,145 @@
+/* === Страница личного кабинета === */
+.profile-page {
+	padding: 2rem 0;
+	background-color: #f8f9fa;
+	min-height: calc(100vh - 130px);
+}
+
+.profile-page .container {
+	max-width: 800px;
+}
+
+.profile-page h1 {
+	color: #0066cc;
+	margin-bottom: 2rem;
+	font-size: 1.8rem;
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.profile-page h2 {
+	font-size: 1.4rem;
+	color: #222;
+	margin-bottom: 1.5rem;
+}
+
+/* === Общая карточка секции === */
+.profile-section {
+	margin-bottom: 2rem;
+}
+
+.profile-card,
+.activity-card {
+	background: white;
+	border-radius: 12px;
+	padding: 1.8rem;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+	border: 1px solid #eee;
+}
+
+/* === Информация о пользователе === */
+.profile-info {
+	margin-bottom: 1.5rem;
+}
+
+.profile-info h2 {
+	font-size: 1.5rem;
+	color: #222;
+	margin-bottom: 0.5rem;
+}
+
+.user-role {
+	color: #0066cc;
+	font-weight: 600;
+	font-size: 1.1rem;
+	margin: 0;
+}
+
+.user-id {
+	color: #666;
+	font-size: 0.95rem;
+	margin: 0;
+}
+
+/* === Кнопки действий === */
+.profile-actions {
+	display: flex;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+
+.profile-actions .btn {
+	padding: 0.7rem 1.2rem;
+	border-radius: 6px;
+	font-weight: 500;
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	text-decoration: none;
+	transition: all 0.2s ease;
+}
+
+.btn.primary {
+	background-color: #0066cc;
+	color: white;
+	border: 1px solid #0066cc;
+}
+
+.btn.secondary {
+	background-color: #f8f9fa;
+	color: #444;
+	border: 1px solid #ddd;
+}
+
+.btn.danger {
+	background-color: #ff6b6b;
+	color: white;
+	border: 1px solid #ff6b6b;
+}
+
+.btn:hover {
+	transform: translateY(-2px);
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* === Активность === */
+.activity-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.activity-list li {
+	padding: 0.6rem 0;
+	color: #555;
+	display: flex;
+	align-items: center;
+	gap: 0.8rem;
+}
+
+.activity-list i {
+	color: #0066cc;
+	font-size: 0.9rem;
+}
+
+/* === Адаптивность === */
+@media (max-width: 600px) {
+	.profile-page {
+		padding: 1.5rem 0;
+	}
+
+	.profile-card,
+	.activity-card {
+		padding: 1.4rem;
+	}
+
+	.profile-actions {
+		flex-direction: column;
+	}
+
+	.profile-actions .btn {
+		width: 100%;
+		justify-content: center;
+	}
+}

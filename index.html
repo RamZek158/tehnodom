@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>ТехноДом — Бытовая техника для дома</title>
+		<link rel="stylesheet" href="main.css" />
+		<link rel="stylesheet" href="/components/modal/modal.css" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+		<link rel="stylesheet" href="components/header/header.css" />
+		<link rel="stylesheet" href="home.css" />
+		<link rel="stylesheet" href="/components/footer/footer.css" />
+	</head>
+	<body>
+		<!-- Хедер будет вставлен сюда -->
+		<div id="header-placeholder"></div>
+		<div id="modal-placeholder"></div>
+
+		<main>
+			<section class="hero">
+				<div class="container">
+					<h2>Бытовая техника для комфортного дома</h2>
+					<p>Широкий выбор техники от ведущих брендов — с доставкой и гарантией.</p>
+					<a href="#catalog" class="btn">Смотреть каталог</a>
+				</div>
+			</section>
+
+			<section class="section">
+				<div class="container">
+					<h2>Популярные категории</h2>
+					<div class="card-grid">
+						<a href="/pages/Catalog Pages/kitchen.html">
+							<div class="card">
+								<img src="icons/kitchen.jpg" alt="Кухонная техника" class="card-image" />
+								<div class="card-content">
+									<h3>Кухонная техника</h3>
+								</div>
+							</div>
+						</a>
+						<a href="/pages/Catalog Pages/bathroom.html">
+							<div class="card">
+								<img src="icons/laundry.png" alt="Стиральные машины" class="card-image" />
+								<div class="card-content">
+									<h3>Чистота и уют</h3>
+								</div>
+							</div>
+						</a>
+						<a href="/pages/Catalog Pages/Climate.html">
+							<div class="card">
+								<img src="icons/climate.webp" alt="Климатическая техника" class="card-image" />
+								<div class="card-content">
+									<h3>Климат и уход</h3>
+								</div>
+							</div>
+						</a>
+						<a href="/pages/Catalog Pages/lighting.html">
+							<div class="card">
+								<img src="icons/image.png" alt="Пылесосы и уборка" class="card-image" />
+								<div class="card-content">
+									<h3>Освещение</h3>
+								</div>
+							</div>
+						</a>
+					</div>
+				</div>
+			</section>
+
+			<!-- Секция: Акции / Товары -->
+			<section class="section section--light">
+				<div class="container">
+					<h2>Специальные предложения</h2>
+					<div class="card-grid">
+						<div class="card">
+							<img src="icons/washing-machine.jpg" alt="Стиральная машина Bosch" class="card-image" />
+							<div class="card-content">
+								<h3>Стиральная машина Bosch</h3>
+								<p class="price">от 24 990 ₽</p>
+								<span class="discount">-15%</span>
+							</div>
+						</div>
+						<div class="card">
+							<img src="icons/fridge.jpg" alt="Холодильник LG" class="card-image" />
+							<div class="card-content">
+								<h3>Холодильник LG</h3>
+								<p class="price">от 39 500 ₽</p>
+								<span class="discount">-20%</span>
+							</div>
+						</div>
+						<div class="card">
+							<img src="icons/oven.png" alt="Духовка Samsung" class="card-image" />
+							<div class="card-content">
+								<h3>Духовка Samsung</h3>
+								<p class="price">от 18 200 ₽</p>
+								<span class="discount">-10%</span>
+							</div>
+						</div>
+						<div class="card">
+							<img src="icons/air.jpg" alt="Кондиционер Panasonic" class="card-image" />
+							<div class="card-content">
+								<h3>Кондиционер Panasonic</h3>
+								<p class="price">от 32 000 ₽</p>
+								<span class="discount">-25%</span>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<div id="footer-placeholder"></div>
+
+		<div id="login-modal-placeholder"></div>
+		<div id="register-modal-placeholder"></div>
+		<!-- Подключаем скрипт для вставки хедера -->
+		<script type="module" src="/js/main.js"></script>
+	</body>
+</html>

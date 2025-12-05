@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<title>Кухонная техника</title>
+		<link rel="stylesheet" href="/main.css" />
+		<link rel="stylesheet" href="/components/modal/modal.css" />
+		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+		<link rel="stylesheet" href="/components/header/header.css" />
+		<link rel="stylesheet" href="catalog.css" />
+	</head>
+	<body>
+		<!-- Хедер уже подключается глобально -->
+		<div id="header-placeholder"></div>
+
+		<section class="catalog-header">
+			<h1>Кухонная техника</h1>
+			<p>Выберите категорию для перехода к товарам</p>
+		</section>
+
+		<section class="section">
+			<div class="container">
+				<div class="card-grid">
+					<a href="/pages/kitchen/Refrigerators/product.html" class="card">
+						<img src="/img/icons/fridge.svg" class="category-icon" alt="" />
+						<div class="card-content">
+							<h3>Холодильники</h3>
+						</div>
+					</a>
+
+					<a href="/pages/kitchen/Dishwashers/product.html" class="card">
+						<img src="/img/icons/dishwasher.svg" class="category-icon" alt="" />
+						<div class="card-content">
+							<h3>Посудомоечные машины</h3>
+						</div>
+					</a>
+
+					<a href="/pages/kitchen/Microwaves/product.html" class="card">
+						<img src="/img/icons/microwave.svg" class="category-icon" alt="" />
+						<div class="card-content">
+							<h3>Микроволновки</h3>
+						</div>
+					</a>
+
+					<a href="/pages/kitchen/Ovens/product.html" class="card">
+						<img src="/img/icons/oven.svg" class="category-icon" alt="" />
+						<div class="card-content">
+							<h3>Духовки</h3>
+						</div>
+					</a>
+
+					<a href="/pages/kitchen/Hoods/product.html" class="card">
+						<img src="/img/icons/hood.svg" class="category-icon" alt="" />
+						<div class="card-content">
+							<h3>Вытяжки</h3>
+						</div>
+					</a>
+				</div>
+			</div>
+		</section>
+		<div id="login-modal-placeholder"></div>
+		<div id="register-modal-placeholder"></div>
+		<!-- Подключаем скрипт для работы с избранным (добавление/удаление) -->
+		<script type="module" src="/js/main.js" defer></script>
+	</body>
+</html>

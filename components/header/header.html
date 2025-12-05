@@ -1,0 +1,43 @@
+<header class="header">
+	<div class="container header-container">
+		<!-- Левая часть: логотип + каталог -->
+		<div class="left-section">
+			<a href="/" class="logo">ТехноДом</a>
+			<button class="catalog-btn" type="button">
+				Каталог
+				<i class="fas fa-chevron-down catalog-arrow"></i>
+			</button>
+		</div>
+
+		<!-- Поиск по центру -->
+		<div class="search-section">
+			<input type="text" placeholder="Поиск по сайту" class="search-input" />
+			<button type="submit" class="search-btn">
+				<i class="fas fa-search"></i>
+			</button>
+
+			<!-- ВЫПАДАЮЩИЕ РЕЗУЛЬТАТЫ -->
+			<div class="search-dropdown" id="search-dropdown"></div>
+		</div>
+
+		<!-- Правая часть: иконки -->
+		<div class="right-section">
+			<a href="#" class="icon-link" title="Сравнение">
+				<i class="fas fa-chart-line"></i>
+				<span>Сравнение</span>
+			</a>
+			<a href="/pages/favorites/favorites.html" class="icon-link" title="Избранное">
+				<i class="far fa-heart"></i>
+				<span class="icon-badge" id="favorites-counter">Избранное</span>
+			</a>
+			<a href="/pages/cart/cart.html" class="icon-link" title="Корзина">
+				<i class="fas fa-shopping-cart"></i>
+				<span>Корзина</span>
+			</a>
+			<a href="#" class="icon-link" id="auth-button" title="Аккаунт" onclick="handleAuthClick(); return false;">
+				<i class="fas fa-user"></i>
+				<span>Войти</span>
+			</a>
+		</div>
+	</div>
+</header>
