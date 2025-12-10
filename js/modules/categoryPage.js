@@ -80,7 +80,6 @@ export function getCategoryFromPath() {
 	const subSlug = parts[1] || null;
 	const fullSlug = subSlug ? `${mainSlug}-${subSlug}` : mainSlug;
 
-	// ✅ Правильная capitalize для slug'ов с дефисами
 	const capitalize = (s) =>
 		s
 			.split("-")
@@ -104,6 +103,7 @@ export async function fetchProductsByCategory(apiPath) {
 	if (!response.ok) throw new Error(`Ошибка сервера: ${response.status}`);
 	return await response.json();
 }
+
 // === Рендер бокового меню подкатегорий ===
 export function renderSubcategories(mainSlug, currentSubSlug) {
 	const sidebar = document.getElementById("subcategories-sidebar");
@@ -123,7 +123,7 @@ export function renderSubcategories(mainSlug, currentSubSlug) {
 					(item) => `
 				<li>
 					<a href="/pages/${mainSlug}/${item.slug}" 
-					   class="${currentSubSlug === item.slug ? "active" : ""}">
+					    class="${currentSubSlug === item.slug ? "active" : ""}">
 						${item.name}
 					</a>
 				</li>`
@@ -133,7 +133,7 @@ export function renderSubcategories(mainSlug, currentSubSlug) {
 	`;
 }
 
-// === Рендер карточек товаров (с фиксом 404 и прыжков) ===
+// === Рендер карточек товаров ===
 export function renderProducts(products) {
 	const container = document.getElementById("products-container");
 	container.innerHTML = "";
@@ -195,7 +195,7 @@ export function renderProducts(products) {
 	});
 }
 
-// массив избранного в localStorage
+// === Работа с избранным ===
 function getFavorites() {
 	return JSON.parse(localStorage.getItem("favorites")) || [];
 }
@@ -205,25 +205,26 @@ function saveFavorites(favs) {
 }
 
 window.addToFavorites = (id) => {
-	fetch(`${API_BASE}/api/products/${id}`)
-		.then((res) => res.json())
-		.then((product) => {
-			let favorites = getFavorites();
-			if (favorites.some((f) => f.id == id)) {
-				alert("Уже в избранном!");
-				return;
-			}
-			favorites.push({
-				id: product.id,
-				name: product.name,
-				price: product.price,
-				image: product.image,
-				description: product.description,
-			});
-			saveFavorites(favorites);
-			alert("Добавлено в избранное!");
-		})
-		.catch((err) => console.error(err));
+	const product = currentProducts.find((p) => p.id == id);
+	if (!product) return;
+
+	let favorites = getFavorites();
+
+	if (favorites.some((f) => f.id == id)) {
+		alert("Товар уже в избранном!");
+		return;
+	}
+
+	favorites.push({
+		id: product.id,
+		name: product.name,
+		price: product.price,
+		image: product.image,
+		description: product.description,
+	});
+
+	saveFavorites(favorites);
+	alert("Добавлено в избранное!");
 };
 
 // === Заглушка вместо битой картинки ===
@@ -246,18 +247,15 @@ export function showError(message = "Не удалось загрузить то
 	`;
 }
 
-// === Заглушки для корзины и модалки (пока нет настоящих) ===
-// Получение корзины из localStorage
+// === Работа с корзиной ===
 function getCart() {
 	return JSON.parse(localStorage.getItem("cart")) || [];
 }
 
-// Сохранение корзины в localStorage
 function saveCart(cart) {
 	localStorage.setItem("cart", JSON.stringify(cart));
 }
 
-// Функция добавления товара в корзину
 window.addToCart = (id) => {
 	const product = currentProducts.find((p) => p.id == id);
 	if (!product) {
@@ -266,60 +264,23 @@ window.addToCart = (id) => {
 	}
 
 	let cart = getCart();
-
-	// Проверяем, есть ли товар в корзине
 	const existing = cart.find((item) => item.id == id);
+	
 	if (existing) {
-		// Если есть, увеличиваем количество
 		existing.quantity += 1;
+		alert(`Количество товара "${product.name}" увеличено!`);
 	} else {
-		// Если нет, добавляем новый объект с quantity
 		cart.push({ ...product, quantity: 1 });
+		alert(`Товар "${product.name}" добавлен в корзину!`);
 	}
 
 	saveCart(cart);
-	alert(`Товар "${product.name}" добавлен в корзину!`);
 };
-// ======== НАЧАЛО ДОБАВЛЕНИЯ ========
 
-// Глобальный массив текущих товаров
+// === Глобальный массив текущих товаров ===
 let currentProducts = [];
 
-// После загрузки товаров сохраняем их в currentProducts
-// Если у тебя уже есть fetchProductsByCategory(...).then(products => renderProducts(products))
-// добавь внутри then:
-fetchProductsByCategory(getCategoryFromPath().apiPath)
-	.then((products) => {
-		currentProducts = products; // сохраняем для избранного
-		renderProducts(products); // твой существующий рендер
-	})
-	.catch((err) => showError(err.message));
-
-// Функция добавления в избранное
-window.addToFavorites = (id) => {
-	const product = currentProducts.find((p) => p.id == id);
-	if (!product) return;
-
-	let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
-
-	if (favorites.some((f) => f.id == id)) {
-		alert("Уже в избранном!");
-		return;
-	}
-
-	favorites.push({
-		id: product.id,
-		name: product.name,
-		price: product.price,
-		image: product.image,
-		description: product.description,
-	});
-
-	localStorage.setItem("favorites", JSON.stringify(favorites));
-	alert("Добавлено в избранное!");
-};
-
-// Улучшенная модалка (заменяет alert)
+// === Модальное окно товара ===
 window.openProductModal = (product) => {
 	const modalHtml = `
     <div class="modal-overlay">
@@ -327,8 +288,13 @@ window.openProductModal = (product) => {
         <button class="close-modal">✖</button>
         <img src="${product.image}" alt="${product.name}" />
         <h2>${product.name}</h2>
-        <p>${Number(product.price).toLocaleString("ru-RU")} ₽</p>
+        <p class="price">${Number(product.price).toLocaleString("ru-RU")} ₽</p>
         <p>${product.description || "Описание отсутствует"}</p>
+        <div class="modal-buttons">
+          <button class="btn primary" onclick="addToCart(${product.id}); document.querySelector('.modal-overlay').remove();">
+            Добавить в корзину
+          </button>
+        </div>
       </div>
     </div>`;
 	document.body.insertAdjacentHTML("beforeend", modalHtml);
@@ -336,6 +302,18 @@ window.openProductModal = (product) => {
 	document.querySelector(".close-modal").addEventListener("click", () => {
 		document.querySelector(".modal-overlay").remove();
 	});
+
+	document.querySelector(".modal-overlay").addEventListener("click", (e) => {
+		if (e.target.classList.contains("modal-overlay")) {
+			document.querySelector(".modal-overlay").remove();
+		}
+	});
 };
 
-// ======== КОНЕЦ ДОБАВЛЕНИЯ ========
+// === Инициализация при загрузке ===
+fetchProductsByCategory(getCategoryFromPath().apiPath)
+	.then((products) => {
+		currentProducts = products;
+		renderProducts(products);
+	})
+	.catch((err) => showError(err.message));

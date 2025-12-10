@@ -1,35 +1,97 @@
-.card-image {
-	position: relative;
-	width: 100%;
-	height: 250px;
-	background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
-	background-size: 200% 100%;
-	animation: loading 1.8s infinite;
-	overflow: hidden;
-}
+/* === ТОЛЬКО ИСПРАВЛЕНИЯ ДЛЯ ИЗОБРАЖЕНИЙ === */
 
+/* Изменяем ваш существующий .card-image img */
 .card-image img {
 	width: 100%;
 	height: 100%;
-	object-fit: cover;
+	object-fit: contain; /* вместо cover */
+	padding: 15px; /* добавляем отступ внутри */
 	opacity: 0;
 	transition: opacity 0.4s ease;
-	background: #f8f8f8;
+	background: #fff;
 }
 
 .card-image img.loaded {
 	opacity: 1;
 }
 
-.card-image-placeholder {
+/* Опционально: улучшение card-image для лучшего фона */
+.card-image {
+	position: relative;
 	width: 100%;
-	height: 100%;
-	background: #f8f8f8;
+	height: 250px;
+	background: #fff; /* белый фон вместо градиента при загрузке */
+	overflow: hidden;
 	display: flex;
-	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	color: #aaa;
-	font-size: 1rem;
-	gap: 8px;
+}
+
+/* Градиент загрузки только до появления картинки */
+.card-image:not(:has(img.loaded)) {
+	background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+	background-size: 200% 100%;
+	animation: loading 1.8s infinite;
+}
+
+@keyframes loading {
+	0% { background-position: 200% 0; }
+	100% { background-position: -200% 0; }
+}
+
+/* === КРАСИВЫЕ КНОПКИ === */
+.card-buttons {
+	display: flex;
+	gap: 10px;
+	margin-top: 12px;
+}
+
+.btn {
+	padding: 12px 20px;
+	border: none;
+	border-radius: 12px;
+	font-size: 0.95em;
+	font-weight: 600;
+	cursor: pointer;
+	transition: all 0.25s ease;
+	font-family: inherit;
+}
+
+.btn.primary {
+	background: linear-gradient(135deg, #0066ff 0%, #0052cc 100%);
+	color: white;
+	flex: 1;
+	box-shadow: 0 2px 8px rgba(0, 102, 255, 0.25);
+}
+
+.btn.primary:hover {
+	background: linear-gradient(135deg, #0052cc 0%, #0041a3 100%);
+	transform: translateY(-2px);
+	box-shadow: 0 4px 12px rgba(0, 102, 255, 0.4);
+}
+
+.btn.primary:active {
+	transform: translateY(0);
+}
+
+.btn.favorite {
+	background: #fff;
+	border: 2px solid #e5e7eb;
+	font-size: 1.2em;
+	padding: 10px;
+	width: 48px;
+	height: 48px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.btn.favorite:hover {
+	background: #fff5f5;
+	border-color: #fca5a5;
+	transform: scale(1.1);
+}
+
+.btn.favorite:active {
+	transform: scale(0.95);
 }
