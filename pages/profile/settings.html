@@ -4,9 +4,10 @@
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Настройки — ТехноДом</title>
-		<link rel="stylesheet" href="/mian.css" />
+		<link rel="stylesheet" href="/main.css" />
 		<link rel="stylesheet" href="/components/header/header.css" />
-		<link rel="stylesheet" href="/components/header/modal.css" />
+		<link rel="stylesheet" href="/components/footer/footer.css" />
+		<link rel="stylesheet" href="/components/modal/modal.css">
 		<link rel="stylesheet" href="/pages/profile/profile.css" />
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
 	</head>
@@ -52,12 +53,11 @@
 			</div>
 		</main>
 
-		<script src="/components/header/header.js"></script>
-		<script>
-			// Защита от выхода без авторизации
-			if (!JSON.parse(localStorage.getItem("user"))) {
-				window.location.href = "/pages/auth/login.html";
-			}
-		</script>
+		<div id="footer-placeholder"></div>
+
+		<div id="login-modal-placeholder"></div>
+		<div id="register-modal-placeholder"></div>
+		<!-- Подключаем скрипт для вставки хедера -->
+		<script type="module" src="/js/main.js"></script>
 	</body>
 </html>

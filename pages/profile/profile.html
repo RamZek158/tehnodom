@@ -6,7 +6,7 @@
 		<title>Личный кабинет — ТехноДом</title>
 		<link rel="stylesheet" href="/main.css" />
 		<link rel="stylesheet" href="/components/header/header.css" />
-
+		<link rel="stylesheet" href="/components/footer/footer.css" />
 		<link rel="stylesheet" href="/components/modal/modal.css">
 		<link rel="stylesheet" href="/pages/profile/profile.css" />
 		<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
@@ -26,7 +26,7 @@
 							<p class="user-id">ID: <span id="user-id">—</span></p>
 						</div>
 						<div class="profile-actions">
-							<a href="/pages/orders/" class="btn primary"> <i class="fas fa-shopping-bag"></i> Мои заказы </a>
+							<a href="/pages/profile/orders.html" class="btn primary"> <i class="fas fa-shopping-bag"></i> Мои заказы </a>
 							<a href="/pages/profile/settings.html" class="btn secondary"> <i class="fas fa-cog"></i> Настройки </a>
 							<button class="btn danger" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Выйти</button>
 						</div>
@@ -45,6 +45,8 @@
 				</div>
 			</div>
 		</main>
+
+		<div id="footer-placeholder"></div>
 
 		<div id="login-modal-placeholder"></div>
 		<div id="register-modal-placeholder"></div>

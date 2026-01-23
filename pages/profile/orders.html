@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои заказы</title>
+    <link rel="stylesheet" href="/pages/profile/orders.css" />
+    <link rel="stylesheet" href="/components/modal/modal.css">
+    <link rel="stylesheet" href="/main.css" />
+    <link rel="stylesheet" href="/components/header/header.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <script type="module" src="/pages/profile/orders.js" defer></script>
+    
+</head>
+<body>
+    <!-- Тут можно вставить хедер через JS как на других страницах -->
+    <div id="header-placeholder"></div>
+
+    <main class="orders-container">
+        <h1>История заказов</h1>
+        <div id="orders-list">
+            <!-- Сюда JS вставит заказы -->
+        </div>
+        <a href="/" class="btn-back">← Вернуться в каталог</a>
+    </main>
+
+   <div id="login-modal-placeholder"></div>
+		<div id="register-modal-placeholder"></div>
+		<!-- Подключаем скрипт для вставки хедера -->
+		<script type="module" src="/js/main.js"></script>
+</body>
+</html>

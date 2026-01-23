@@ -162,6 +162,95 @@
 	box-shadow: 0 6px 16px rgba(0, 102, 204, 0.25);
 }
 
+.cart-summary {
+    margin-top: 40px;
+    padding: 25px 30px;
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: flex-end; /* Прижать вправо */
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.cart-summary-text {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.total-price {
+    color: #0066cc;
+    font-weight: 700;
+    margin-left: 10px;
+    font-size: 1.8rem;
+}
+
+.checkout-btn {
+    padding: 14px 40px;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background: #27ae60; /* Зеленый цвет для призыва к действию */
+}
+
+.checkout-btn:hover {
+    background: #219150;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(39, 174, 96, 0.3);
+}
+
+.modal-overlay {
+    display: none; /* Скрыто по умолчанию */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 450px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: modalFadeIn 0.3s;
+}
+
+.modal-overlay {
+    display: none; /* Скрыто по умолчанию */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 450px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: modalFadeIn 0.3s;
+}
+
 /* Адаптив */
 @media (max-width: 768px) {
 	.cart-grid {
@@ -177,3 +266,21 @@
 		padding: 60px 15px;
 	}
 }
+
+ .cart-summary {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+        gap: 20px;
+    }
+    
+    .cart-summary-text {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 1.2rem;
+    }
+
+    .total-price {
+        font-size: 1.5rem;
+    }
